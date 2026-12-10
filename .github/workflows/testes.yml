@@ -7,8 +7,11 @@ on:
     branches: [main]
 
 jobs:
-  testes:
-    runs-on: ubuntu-latest
+    testes:
+      runs-on: ubuntu-latest
+
+    env:
+      DJANGO_SECRET_KEY: "chave-temporaria-para-testes-do-github"
 
     steps:
       - name: Baixar código
