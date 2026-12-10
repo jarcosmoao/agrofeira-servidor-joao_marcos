@@ -1,4 +1,4 @@
-/* AgroFeira Paragominas — folha de estilos fornecida no encontro 2.
+/* AgroFeira Paragominas — folha de estilos fornecida no encontro 2 (acrescida a cada aula).
    Baixe para static/css/agrofeira.css e NAO edite: o assunto da aula e o
    servidor, nao o CSS. Todas as classes usadas nos templates estao aqui. */
 
@@ -286,3 +286,36 @@ button.secundario { background: #fff; color: var(--verde); border: 1px solid var
   .checkout { grid-template-columns: 1fr; }
 }
 .acoes .botao { background: var(--verde); color: #fff; }
+
+/* ---------- aula 8: entrar, sair e painel ---------- */
+.topo nav { display: flex; align-items: center; gap: 4px 0; flex-wrap: wrap; }
+.topo nav .sair { display: inline; margin: 0 0 0 18px; }
+.topo nav .sair button {
+  background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 8px; padding: 4px 12px; font: inherit; cursor: pointer;
+}
+.topo nav .sair button:hover { background: rgba(255, 255, 255, .15); }
+.dados-pedido textarea, .dados-pedido input[type="date"] {
+  padding: 9px 11px; border: 1px solid var(--borda); border-radius: 8px; font: inherit;
+}
+.dados-pedido input[type="checkbox"] { width: 1.2rem; height: 1.2rem; align-self: flex-start; }
+.dados-pedido .helptext { color: var(--cinza); font-size: .85rem; }
+.dados-pedido { max-width: 640px; }
+
+.imagem-produto {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.imagem-produto-detalhe {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 20px auto;
+}

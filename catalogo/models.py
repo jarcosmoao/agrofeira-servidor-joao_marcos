@@ -81,6 +81,11 @@ class Produto(models.Model):
     variedade = models.CharField(max_length=60, blank=True)
     descricao = models.TextField(blank=True)
 
+    imagem = models.ImageField(
+        upload_to="produtos/",
+        blank=True,
+    )
+
     categoria = models.ForeignKey(
         Categoria, on_delete=models.PROTECT, related_name="produtos"
     )

@@ -7,6 +7,14 @@
 <section>
     <h1>{{ produto.nome }}</h1>
 
+    {% if produto.imagem %}
+        <img
+            src="{{ produto.imagem.url }}"
+            alt="{{ produto.nome }}"
+            class="imagem-produto-detalhe"
+        >
+    {% endif %}
+
     <p>
         {{ produto.variedade }} -
         {{ produto.categoria.nome }}

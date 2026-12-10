@@ -2,37 +2,45 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block titulo %}AgroFeira Paragominas{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/agrofeira.css' %}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}AgroFeira Paragominas{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/agrofeira.css' %}">
 </head>
 <body>
-    <header class="topo">
-        <a class="marca" href="{% url 'catalogo:inicio' %}">
-            AgroFeira <span>Paragominas</span>
-        </a>
+  <header class="topo">
+    <a class="marca" href="{% url 'catalogo:home' %}">
+      AgroFeira <span>Paragominas</span>
+    </a>
+    <nav>
+      <a href="{% url 'catalogo:home' %}">Início</a>
+      <a href="{% url 'catalogo:produtos' %}">Produtos</a>
+      <a href="{% url 'catalogo:produtores' %}">Produtores</a>
+      {% if user.is_authenticated %}
+        <form class="sair" method="post" action="{% url 'contas:sair' %}">
+          {% csrf_token %}
+          <button type="submit">Sair ({{ user.username }})</button>
+        </form>
+      {% else %}
+        <a href="{% url 'contas:entrar' %}">Entrar</a>
+      {% endif %}
+    </nav>
+  </header>
 
-        <nav>
-            <a href="{% url 'catalogo:inicio' %}">Início</a>
-            <a href="{% url 'catalogo:produtos' %}">Produtos</a>
-            <a href="{% url 'catalogo:produtores' %}">Produtores</a>
-        </nav>
-    </header>
+  <main>
+    {% if messages %}
+      <ul class="mensagens">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block conteudo %}{% endblock %}
+  </main>
 
-    <main>
-        {% if messages %}
-            <ul class="mensagens">
-                {% for message in messages %}
-                    <li class="{{ message.tags }}">{{ message }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-        {% block conteudo %}{% endblock %}
-    </main>
-
-    <footer class="rodape">
-        <p>AgroFeira Paragominas</p>
-    </footer>
+  <footer class="rodape">
+    <p>AgroFeira Paragominas - produtores da Colônia do Uraim e da região.
+      Nomes de produtores e sítios fictícios; a geografia é real.</p>
+  </footer>
 </body>
 </html>
