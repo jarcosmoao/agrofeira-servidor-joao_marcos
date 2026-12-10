@@ -26,10 +26,9 @@ SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    "curly-engine-w65q5w46q4rh97w9-8000.app.github.dev",
+CSRF_TRUSTED_ORIGINS = [
+    "https://fantastic-tribble-665x5jp664r2rvg4-8000.app.github.dev",
+    "https://localhost:8000",
 ]
 
 
