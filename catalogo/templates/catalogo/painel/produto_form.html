@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block titulo %}Produto | AgroFeira{% endblock %}
+
+{% block conteudo %}
+<h1>
+    {% if object %}
+        Editar produto
+    {% else %}
+        Cadastrar produto
+    {% endif %}
+</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Salvar</button>
+</form>
+
+<p>
+    <a href="{% url 'catalogo:painel_produtos' %}">
+        Voltar aos meus produtos
+    </a>
+</p>
+{% endblock %}

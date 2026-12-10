@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block titulo %}Meus produtos | AgroFeira{% endblock %}
+
+{% block conteudo %}
+<h1>Meus produtos</h1>
+
+<p>Bem-vindo(a), {{ request.user.produtor.nome }}.</p>
+
+<p>
+    <a href="{% url 'catalogo:painel_produto_novo' %}">
+        Cadastrar novo produto
+    </a>
+</p>
+
+{% if produtos %}
+    <table>
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço (centavos)</th>
+                <th>Estoque</th>
+                <th>Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.nome }}</td>
+                    <td>{{ produto.preco_centavos }}</td>
+                    <td>{{ produto.estoque }}</td>
+                    <td>
+                        <a href="{% url 'catalogo:painel_produto_editar' produto.pk %}">
+                            Editar
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Você ainda não cadastrou produtos.</p>
+{% endif %}
+{% endblock %}

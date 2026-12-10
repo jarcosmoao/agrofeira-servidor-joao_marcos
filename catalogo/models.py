@@ -1,5 +1,6 @@
 from django.db import models
 from .querysets import ProdutoQuerySet
+from django.conf import settings
 
 
 class Categoria(models.Model):
@@ -33,6 +34,15 @@ class Produtor(models.Model):
     formas_pagamento = models.CharField(max_length=80)
     chave_pix = models.CharField(max_length=80)
     pedido_minimo_centavos = models.PositiveIntegerField(default=0)
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name="usuário",
+        related_name="produtor",
+    )
 
     class Meta:
         ordering = ["nome"]
